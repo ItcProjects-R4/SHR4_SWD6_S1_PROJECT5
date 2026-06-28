@@ -1,0 +1,279 @@
+.admin-users-page { padding: 1.5rem; animation: fadeIn 0.5s ease; }
+
+.users-stats {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.stat-chip-lg {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  background: rgba(255,255,255,0.04);
+  color: var(--text-muted);
+}
+.stat-chip-lg.active { background: rgba(16,185,129,0.1); color: #34d399; }
+.stat-chip-lg.warn   { background: rgba(245,158,11,0.1); color: #fbbf24; }
+
+.users-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  padding: 1.1rem 1.5rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.users-table-wrapper {
+  margin-top: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  overflow-x: auto;
+}
+
+.user-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.user-full-name {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.user-phone {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.email-cell {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.roles-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.role-tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.role-tag.role-admin    { background: rgba(239,68,68,0.1);   color:#f87171; }
+.role-tag.role-teacher  { background: rgba(99,102,241,0.1);  color:#818cf8; }
+.role-tag.role-student  { background: rgba(59,130,246,0.1);  color:#60a5fa; }
+.role-tag.role-guardian { background: rgba(16,185,129,0.1);  color:#34d399; }
+
+.verify-pill {
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.verify-pill.verified   { background: rgba(16,185,129,0.1); color:#34d399; }
+.verify-pill.unverified { background: rgba(245,158,11,0.1); color:#fbbf24; }
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0;
+  transition: color 0.2s;
+}
+.toggle-btn.active  { color: #34d399; }
+.toggle-btn.inactive{ color: var(--text-muted); }
+
+.action-btn {
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+.action-btn.delete:hover { background: rgba(239,68,68,0.1); color:#ef4444; }
+
+/* ── Page header ─────────────────────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover:not(:disabled)  { opacity: 0.88; transform: translateY(-1px); }
+.btn-primary:disabled               { opacity: 0.55; cursor: not-allowed; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.25rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.06); color: var(--text-main); }
+
+/* ── Modal overlay & card ─────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  background: var(--bg-card, #1e2235);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  direction: rtl;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.modal-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.modal-close:hover { color: var(--text-main); }
+
+/* ── Create-user form internals ─────────────────────────────────────────── */
+.create-user-form .form-group { margin-bottom: 1rem; }
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Role card grid inside modal */
+.role-grid-modal {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.role-card-modal {
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+  padding: 0.7rem 0.5rem;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(255,255,255,0.03);
+  color: var(--text-muted);
+}
+.role-card-modal.selected {
+  border-color: var(--primary);
+  background: rgba(var(--primary-rgb,59,130,246),0.12);
+  color: var(--text-main);
+}
+.role-card-modal:hover:not(.selected) {
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── Alert styles (reused from auth.css idea) ────────────────────────────── */
+.alert {
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+.alert-danger  { background: rgba(239,68,68,0.1);  color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+.alert-success { background: rgba(16,185,129,0.1); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+
